@@ -1,11 +1,11 @@
 {
   "updated": "2026-11-28",
   "login": "kisnner26",
-  "contributions": 7256,
+  "contributions": 7568,
   "prs": {
-    "total": 67,
+    "total": 71,
     "merged": 23,
-    "open": 30,
+    "open": 34,
     "closed": 14,
     "owners": [
       "Nell16",
@@ -30,6 +30,42 @@
       "python-intelhex"
     ],
     "items": [
+      {
+        "repo": "sistema-evaluaciones",
+        "owner": "Nell16",
+        "title": "[INT-30] actualizar el estado real del repositorio",
+        "number": 234,
+        "url": "https://github.com/Nell16/sistema-evaluaciones/pull/234",
+        "status": "open",
+        "createdAt": "2026-11-28T19:21:36Z"
+      },
+      {
+        "repo": "sistema-evaluaciones",
+        "owner": "Nell16",
+        "title": "[BFA-BE-38] conectar razonamiento con respuestas persistidas",
+        "number": 233,
+        "url": "https://github.com/Nell16/sistema-evaluaciones/pull/233",
+        "status": "open",
+        "createdAt": "2026-11-28T19:21:32Z"
+      },
+      {
+        "repo": "sistema-evaluaciones",
+        "owner": "Nell16",
+        "title": "[BFA-BE-38] seleccionar las familias por implementación aprobada",
+        "number": 232,
+        "url": "https://github.com/Nell16/sistema-evaluaciones/pull/232",
+        "status": "open",
+        "createdAt": "2026-11-28T19:21:27Z"
+      },
+      {
+        "repo": "sistema-evaluaciones",
+        "owner": "Nell16",
+        "title": "[BFA-BE-38] validar el catálogo antes de calificar selección",
+        "number": 231,
+        "url": "https://github.com/Nell16/sistema-evaluaciones/pull/231",
+        "status": "open",
+        "createdAt": "2026-11-28T19:21:22Z"
+      },
       {
         "repo": "sistema-evaluaciones",
         "owner": "Nell16",
