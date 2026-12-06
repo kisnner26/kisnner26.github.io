@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-checks",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test site.test.js" },
+  "devDependencies": { "playwright": "1.65.2" }
+}
