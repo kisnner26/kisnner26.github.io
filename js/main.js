@@ -30,7 +30,7 @@ let live = null;
 let firstRender = true;
 let navigation = new AbortController();
 
-const stats = () => renderStats(buildStats({ live, fallback: profile.fallbackStats, writeups, ranking: profile.ranking }));
+const stats = () => renderStats(buildStats({ live, writeups }));
 
 function hMain(...children) {
   const main = document.createElement('main');
