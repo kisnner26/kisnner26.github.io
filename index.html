@@ -112,7 +112,12 @@
 
 <script>
   // aplica el tema guardado antes de pintar, para evitar el parpadeo
-  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('theme'); } catch {}
+  const preferDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const explicitTheme = savedTheme === 'night' || savedTheme === 'paper' || savedTheme === '';
+  document.documentElement.dataset.theme =
+    (explicitTheme ? savedTheme === 'night' : preferDark) ? 'night' : 'paper';
 </script>
 </head>
 <body>

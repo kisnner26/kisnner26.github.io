@@ -5,8 +5,7 @@ export const currentTheme = () => document.documentElement.dataset.theme === 'ni
 
 export function toggleTheme() {
   const next = currentTheme() === 'night' ? 'paper' : 'night';
-  if (next === 'night') document.documentElement.dataset.theme = 'night';
-  else delete document.documentElement.dataset.theme;
-  try { localStorage.setItem(KEY, next === 'night' ? 'night' : ''); } catch { /* sin almacenamiento */ }
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(KEY, next); } catch { /* sin almacenamiento */ }
   return next;
 }
