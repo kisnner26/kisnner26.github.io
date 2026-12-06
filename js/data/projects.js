@@ -8,6 +8,17 @@ const demo = (url) => ({ label: 'demo', href: url });
 
 export const projects = [
   {
+    id: 'claude-pet',
+    title: 'Claude Pet',
+    line: {
+      es: 'una mascota nativa para macOS que muestra el estado de agentes de código a partir de sus eventos',
+      en: 'a native macOS companion that turns coding-agent events into visible session state',
+    },
+    tags: ['Swift', 'macOS', 'IPC'],
+    media: { src: 'assets/img/projects/claude-pet.jpg', alt: { es: 'ajustes de agentes en Claude Pet para macOS', en: 'agent settings in Claude Pet for macOS' } },
+    links: [demo('https://kisnner26.github.io/claude-pet/'), gh('claude-pet')],
+  },
+  {
     id: 'frutiger-aero-islands',
     title: 'Frutiger Aero Islands',
     line: {
