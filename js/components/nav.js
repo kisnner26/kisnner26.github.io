@@ -6,7 +6,7 @@ const items = ['inicio', 'proyectos', 'oss', 'writeups', 'experiencia', 'certifi
 
 /** Barra inferior. En pantallas anchas muestra todos los enlaces; en teléfonos queda colapsada
  *  en una pastilla con la sección actual y abre el resto como una hoja hacia arriba. */
-export function renderNav({ onLang } = {}) {
+export function renderNav({ onLang, signal }) {
   const links = items.map(({ id, label }) =>
     h('a', { class: 'nav-btn', href: `#${id}`, 'data-target': id }, h('span', {}, h('i', { class: 'nav-glyph', 'aria-hidden': 'true' }, '✦ '), label())));
 
@@ -40,9 +40,22 @@ export function renderNav({ onLang } = {}) {
     menuBtn.setAttribute('aria-expanded', String(open));
   };
   menuBtn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
-  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  sheet.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link || !nav.classList.contains('open')) return;
+    setOpen(false);
+    const target = document.getElementById(link.dataset.target);
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); }, { signal });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+    setOpen(false);
+    if (nav.contains(document.activeElement) || document.activeElement === document.body) menuBtn.focus();
+  }, { signal });
 
   // resalta el enlace de la sección que está en pantalla y lo muestra en la pastilla
   const byId = new Map(links.map((a) => [a.dataset.target, a]));
@@ -55,7 +68,8 @@ export function renderNav({ onLang } = {}) {
       current.textContent = labels.get(entry.target.id) ?? current.textContent;
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  queueMicrotask(() => items.forEach(({ id }) => { const el = document.getElementById(id); if (el) io.observe(el); }));
+  signal.addEventListener('abort', () => io.disconnect(), { once: true });
+  queueMicrotask(() => !signal.aborted && items.forEach(({ id }) => { const el = document.getElementById(id); if (el) io.observe(el); }));
 
   return nav;
 }

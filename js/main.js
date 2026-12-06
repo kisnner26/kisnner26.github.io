@@ -20,7 +20,7 @@ import { observeReveals } from './lib/reveal.js';
 import { loadLiveStats, buildStats, mergeContributions } from './lib/liveStats.js';
 import { setLang, t } from './lib/i18n.js';
 
-const TITLE = { es: 'Kisnner Obando — Desarrollador full-stack JavaScript', en: 'Kisnner Obando — Full-stack JavaScript developer' };
+const TITLE = { es: 'Kisnner Obando — Desarrollador de plataformas Apple', en: 'Kisnner Obando — Apple platforms developer' };
 
 const app = document.getElementById('app');
 const loading = document.getElementById('loading');
@@ -28,8 +28,9 @@ const hideLoader = mountLoader(loading);
 
 let live = null;
 let firstRender = true;
+let navigation = new AbortController();
 
-const stats = () => renderStats(buildStats({ live, fallback: profile.fallbackStats, writeups, ranking: profile.ranking }));
+const stats = () => renderStats(buildStats({ live, writeups }));
 
 function hMain(...children) {
   const main = document.createElement('main');
@@ -40,7 +41,7 @@ function hMain(...children) {
 function build() {
   document.title = t(TITLE);
   return [
-    renderNav({ onLang: switchLang }),
+    renderNav({ onLang: switchLang, signal: navigation.signal }),
     renderHero(profile),
     stats(),
     hMain(
@@ -56,6 +57,8 @@ function build() {
 }
 
 function render() {
+  navigation.abort();
+  navigation = new AbortController();
   app.replaceChildren(...build());
   observeReveals(app);
   // al cambiar de idioma no se vuelve a animar la entrada: todo queda a la vista
@@ -67,6 +70,7 @@ function switchLang(next) {
   const y = window.scrollY;
   setLang(next);
   render();
+  app.querySelector('.nav-btn--lang').focus({ preventScroll: true });
   window.scrollTo(0, y);
 }
 

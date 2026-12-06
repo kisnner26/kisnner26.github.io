@@ -19,8 +19,7 @@ jobs:
       - name: consultar github
         run: ./scripts/update-stats.sh kisnner26
         env:
-          # con un secreto STATS_TOKEN (pat de lectura) también se cuentan las contribuciones privadas
-          GH_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
       - name: guardar si cambió
         run: |
           git config user.name "github-actions[bot]"

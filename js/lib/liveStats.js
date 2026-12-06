@@ -2,31 +2,37 @@
 export async function loadLiveStats() {
   try {
     const res = await fetch('data/stats.json', { cache: 'no-cache' });
-    return res.ok ? await res.json() : null;
+    if (!res.ok) return null;
+    const data = await res.json();
+    const prs = data?.prs;
+    const counts = [prs?.merged, prs?.open, prs?.closed];
+    if (!/^[\w-]+$/.test(data?.login ?? '') ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(data.updated ?? '') ||
+        !counts.every((count) => Number.isSafeInteger(count) && count >= 0) ||
+        prs.total !== counts.reduce((sum, count) => sum + count, 0) ||
+        !Array.isArray(prs.items) || prs.items.length !== prs.total ||
+        !prs.items.every((item) => typeof item?.url === 'string' &&
+          typeof item.title === 'string' && ['merged', 'open', 'closed'].includes(item.status))) return null;
+    return data;
   } catch {
     return null;
   }
 }
 
-/** Las tres cifras de la franja. Sin datos vivos usa los últimos valores conocidos (`fallback`). */
-export function buildStats({ live, fallback, writeups, ranking }) {
+export function buildStats({ live, writeups }) {
   const reports = {
     value: String(writeups.length),
-    label: { es: 'informes técnicos, con lo que probé y lo que no', en: 'technical write-ups, with what I tested and what I didn\'t' },
+    label: { es: 'informes técnicos', en: 'technical write-ups' },
   };
-  if (!live) return [fallback.merged, fallback.prs, reports, ranking];
-  const { prs } = live;
+  if (!live) return [reports];
+  const query = `author:${live.login} is:pr is:merged is:public -user:${live.login}`;
   return [
     {
-      value: String(prs.merged),
-      label: { es: 'pull requests mergeados en proyectos ajenos: radare2, Node.js, Geode y más', en: 'pull requests merged into other people\'s projects: radare2, Node.js, Geode and more' },
-    },
-    {
-      value: String(prs.total),
-      label: { es: `pull requests enviados en total, ${prs.open} abiertos en revisión`, en: `pull requests sent in total, ${prs.open} open and under review` },
+      value: String(live.prs.merged),
+      label: { es: 'pull requests públicos fusionados en proyectos ajenos', en: 'public pull requests merged into other people’s projects' },
+      href: `https://github.com/search?q=${encodeURIComponent(query)}&type=pullrequests`,
     },
     reports,
-    ranking,
   ];
 }
 
