@@ -1,12 +1,39 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-16",
   "login": "kisnner26",
   "prs": {
-    "total": 71,
+    "total": 74,
     "merged": 21,
-    "open": 35,
+    "open": 38,
     "closed": 15,
     "items": [
+      {
+        "repo": "AltStore",
+        "owner": "altstoreio",
+        "title": "fix: release installation proxy clients outside status callbacks",
+        "number": 1909,
+        "url": "https://github.com/altstoreio/AltStore/pull/1909",
+        "status": "open",
+        "createdAt": "2026-12-16T03:37:54Z"
+      },
+      {
+        "repo": "AltStore",
+        "owner": "altstoreio",
+        "title": "fix: keep the altserver menu responsive after wake",
+        "number": 1908,
+        "url": "https://github.com/altstoreio/AltStore/pull/1908",
+        "status": "open",
+        "createdAt": "2026-12-16T03:37:27Z"
+      },
+      {
+        "repo": "ldid",
+        "owner": "rileytestut",
+        "title": "fix: avoid null progress labels for unrecognized cpu types",
+        "number": 8,
+        "url": "https://github.com/rileytestut/ldid/pull/8",
+        "status": "open",
+        "createdAt": "2026-12-16T03:36:46Z"
+      },
       {
         "repo": "sistema-evaluaciones",
         "owner": "Nell16",
