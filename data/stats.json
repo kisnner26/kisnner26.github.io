@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "login": "kisnner26",
   "prs": {
     "total": 74,
     "merged": 21,
-    "open": 38,
-    "closed": 15,
+    "open": 37,
+    "closed": 16,
     "items": [
       {
         "repo": "AltStore",
@@ -589,7 +589,7 @@
         "title": "NIOWritePCAPHandler: fall back to fake addresses for UDS channels",
         "number": 327,
         "url": "https://github.com/apple/swift-nio-extras/pull/327",
-        "status": "open",
+        "status": "closed",
         "createdAt": "2026-09-18T11:56:49Z"
       },
       {
