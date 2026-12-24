@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "login": "kisnner26",
   "prs": {
     "total": 74,
     "merged": 21,
-    "open": 37,
-    "closed": 16,
+    "open": 36,
+    "closed": 17,
     "items": [
       {
         "repo": "AltStore",
@@ -346,7 +346,7 @@
         "title": "fix(arch): detect MIPS N32 binaries as 64-bit",
         "number": 1235,
         "url": "https://github.com/hugsy/gef/pull/1235",
-        "status": "open",
+        "status": "closed",
         "createdAt": "2026-10-12T19:47:19Z"
       },
       {
